@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Nova Foto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="escolher('camera')">Tirar Foto</ion-button>
+  <ion-button expand="block" (click)="escolher('galeria')">Escolher da Galeria</ion-button>
+
+  <div *ngIf="dataUrl" style="margin-top:12px;">
+    <img [src]="dataUrl" style="width:100%; border-radius:8px;" />
+  </div>
+
+  <form [formGroup]="form" style="margin-top:10px;">
+    <ion-item>
+      <ion-label position="floating">Descrição</ion-label>
+      <ion-input formControlName="descricao"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Pública?</ion-label>
+      <ion-toggle slot="end" formControlName="publica"></ion-toggle>
+    </ion-item>
+  </form>
+
+  <ion-button expand="block" color="success" (click)="enviar()" [disabled]="sending">Enviar</ion-button>
+</ion-content>

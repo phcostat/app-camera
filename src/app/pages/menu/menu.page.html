@@ -1,0 +1,15 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Menu</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-item *ngFor="let it of menu" button (click)="navegar(it)">
+      <ion-icon [name]="it.icone" slot="start"></ion-icon>
+      <ion-label>{{ it.titulo }}</ion-label>
+      <ion-badge slot="end" [color]="it.cor"></ion-badge>
+    </ion-item>
+  </ion-list>
+</ion-content>

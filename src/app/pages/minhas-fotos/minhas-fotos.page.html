@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Minhas Fotos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/foto-nova">Nova</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="carregar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list *ngIf="fotos && fotos.length > 0; else vazio">
+    <ion-item *ngFor="let f of fotos">
+      <ion-thumbnail slot="start">
+        <img [src]="f.urlImagem" />
+      </ion-thumbnail>
+      <ion-label>
+        <h3>{{f.descricao}}</h3>
+        <p>{{f.latitude}}, {{f.longitude}} • {{f.publica ? 'Pública' : 'Privada'}}</p>
+      </ion-label>
+      <ion-button slot="end" color="danger" (click)="confirmarExcluir(f)">Excluir</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #vazio>
+    <ion-text class="ion-padding">Você ainda não tem fotos.</ion-text>
+  </ng-template>
+</ion-content>

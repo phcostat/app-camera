@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Fotos Públicas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let f of fotos">
+        <ion-card>
+          <img [src]="f.urlImagem" />
+          <ion-card-content>
+            <ion-card-title>{{f.descricao}}</ion-card-title>
+            <p>{{f.latitude}}, {{f.longitude}}</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,7 @@
+{
+  "name": "ExemploCamera",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Meus Dados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="usuario">
+    <ion-item>
+      <ion-label>Nome</ion-label>
+      <ion-note slot="end">{{usuario.nome}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Login</ion-label>
+      <ion-note slot="end">{{usuario.login}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Publicações</ion-label>
+      <ion-note slot="end">{{usuario.publicacoes}}</ion-note>
+    </ion-item>
+    <ion-item>
+      <ion-label>Nível</ion-label>
+      <ion-note slot="end">{{usuario.nivel}}</ion-note>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" (click)="atualizar()" [disabled]="loading">Atualizar</ion-button>
+</ion-content>
